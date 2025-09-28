@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Shopping List</title>
+<style>
+    .center-box {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="center-box">
+    <h1 style="text-align: center">Shopping List</h1>
+    {% if items|length < 1 %}
+    <h4 style="text-align: center">Ther is no items in here, Enter one </h4>
+    {% else %}
+
+    <table border="1" style="margin: auto;">
+        <tr>
+            <th>items</th>
+            <th>time</th>
+            <th>actions</th>
+
+        </tr>
+        {% for item in items %}
+           <tr>
+            <th>{{ item.content }}</th>
+            <th>{{ item.date_created.date() }}</th>
+            <th>
+                <a href="/edit/{{item.id}}">Edit</a>
+                <br>
+                <a href="/delete/{{item.id}}">Delete</a>
+
+            </th>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    <form action="/" method="POST" style="margin-top: 20px;">
+        <input type="text" name="content" id="content">
+        <input type="submit" value="Add item">
+    </form>
+</div>
+{% endblock %}
